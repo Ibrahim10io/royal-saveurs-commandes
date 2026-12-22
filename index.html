@@ -58,9 +58,9 @@ dialog{border:0;border-radius:28px;padding:28px;width:min(560px,calc(100% - 28px
 <label><input id="pAvailable" type="checkbox" style="width:auto"> Disponible</label>
 <div class="actions"><button class="btn" value="save">Enregistrer</button><button class="btn light" value="cancel" formnovalidate>Annuler</button></div></form></dialog>
 <script>
-/* À REMPLIR APRÈS CRÉATION DU PROJET SUPABASE ROYAL SAVEURS.
+/* Projet Supabase Royal Saveurs Labège.
    Clé publishable/anon uniquement. JAMAIS service_role, jamais clé secrète. */
-const CONFIG={SUPABASE_URL:"",SUPABASE_PUBLISHABLE_KEY:""};
+const CONFIG={SUPABASE_URL:"https://winupkhnkybarovwvhvc.supabase.co",SUPABASE_PUBLISHABLE_KEY:"sb_publishable_DpAN5LR-Fw3q0nNsq6pLvQ_myFpKr1F"};
 const DEMO=new URLSearchParams(location.search).get("demo")==="1";
 const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>n==null||n===""?"Prix à confirmer":Number(n).toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
