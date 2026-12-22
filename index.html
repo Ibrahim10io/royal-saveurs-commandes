@@ -147,8 +147,21 @@ button:active:not(:disabled),.btn:active,a.btn:active,.catchip:active,.glassnav 
 .rs-odo{display:inline-block;overflow:hidden;vertical-align:bottom}
 .rs-odo span{display:inline-block;animation:rsOdo .45s cubic-bezier(.2,1.2,.3,1)}
 @keyframes rsOdo{0%{transform:translateY(85%);opacity:0}60%{transform:translateY(-12%);opacity:1}100%{transform:translateY(0)}}
+
+/* Reel 3 UI/UX: pause succes, meme element agrandi, fondu flou, elastique, masque, mise en scene */
+.rs-success{animation:rsElastic .72s cubic-bezier(.18,1.55,.32,1)!important;background-image:linear-gradient(90deg,#0a8a5f,#075e45)!important;background-size:220% 100%;background-position:100% 0}
+@keyframes rsElastic{0%{transform:scale(.9);filter:blur(2px)}45%{transform:scale(1.09);filter:blur(0)}70%{transform:scale(.985)}100%{transform:scale(1)}}
+.rs-success .rs-check{animation:rsBlurIn .5s ease}
+@keyframes rsBlurIn{from{filter:blur(6px);opacity:.2;transform:scale(.7)}to{filter:blur(0);opacity:1;transform:scale(1)}}
+.rs-loading{animation:rsMaskSweep 1.1s ease-in-out infinite alternate;background-size:220% 100%}
+@keyframes rsMaskSweep{from{background-position:100% 0}to{background-position:0 0}}
+#rsStage{position:fixed;inset:0;z-index:9990;pointer-events:none;background:radial-gradient(circle at 50% 62%,transparent 0 180px,rgba(24,10,6,.42) 420px);opacity:0;transition:opacity .3s}
+#rsStage.show{opacity:1}
+/* Frequence: boutons tres utilises = animation plus legere */
+.catchip:active,.glassnav a:active,.qty button:active{transform:scale(.96) translateY(1px)!important}
+.catchip .rs-ripple,.glassnav a .rs-ripple,.qty button .rs-ripple{opacity:.45}
 </style>
-<div id="rsToast" role="status" aria-live="polite"></div>
+<div id="rsStage"></div><div id="rsToast" role="status" aria-live="polite"></div>
 <script>
 (function(){
  const toast=document.getElementById('rsToast');
@@ -161,7 +174,7 @@ button:active:not(:disabled),.btn:active,a.btn:active,.catchip:active,.glassnav 
    el.classList.remove('rs-loading','rs-success','rs-error','rs-pressed');
    el.removeAttribute('aria-busy');
    if(state==='loading'){el.disabled=true;el.setAttribute('aria-busy','true');el.classList.add('rs-loading');if(label)el.textContent=label}
-   else if(state==='success'){el.disabled=true;el.classList.add('rs-success');el.innerHTML='<svg class="rs-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg>'+String(label||'Envoyé !').replace(/^✓\s*/,'');rsConfetti(el,30)}
+   else if(state==='success'){el.disabled=true;el.classList.add('rs-success');el.innerHTML='<svg class="rs-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg>'+String(label||'Envoyé !').replace(/^✓\s*/,'');rsConfetti(el,30);if(/envoy|connect|enregistr/i.test(label||'')){const st=document.getElementById('rsStage');st.classList.add('show');setTimeout(()=>st.classList.remove('show'),1100)}}
    else if(state==='error'){el.disabled=false;el.classList.add('rs-error');el.textContent=label||'✕ Réessaie';if(navigator.vibrate)navigator.vibrate([40,40,40])}
    else{el.disabled=false;el.innerHTML=el.dataset.rsOriginal}
    if(restoreMs)setTimeout(()=>{if(el.isConnected)rsBtn(el,'reset')},restoreMs);
